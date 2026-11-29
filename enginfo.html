@@ -1,39 +1,44 @@
 <head>
-  <title>More Info About UvikOS</title>
+  <title>UvikOS and Antivirus Programs</title>
 </head>
 <body>
-  <font face="Arial" size=7 color=black><center>UvikOS Information page</center> </font>
+  <font face="Arial" size=7 color=black><center>UvikOS and Antivirus Programs</center></font>
   <p></p>
-  <center><font face="Arial" size=5 color=black>Whoa, you actually clicked the link! Well, here's the </font><font face="Comic Sans MS" size=5 color=blue> INFORMATION</font><font face="Arial" size=5 color=black> you wanted!</font><font face="Arial" size=1 color=gray> *maybe</font></center>
-  <p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Question: Why doesn’t UvikOS work well with antivirus software? </font> <p></p>
-  <font face="Arial" size=5 color=black>Answer: Antiviruses like AVG or Avast need some time to scan files and determine whether they are safe. In UvikOS, some files may be flagged as IDP.Generic, but that only means the software looks like malware, not that it actually is. While the antivirus is scanning, it may pause UvikOS (or parts of it) due to how it is implemented.</font><p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Question: Why is UvikOS being flagged as a virus? </font> <p></p>
-  <font face="Arial" size=5 color=black>Answer: Windows Defender doesn't actually scan your files immediately, and if you download a file that seems suspicious, it doesn’t let you download or open it. Proper antiviruses that actually scan your files may say that some files have the IDP.Generic infection, which means it LOOKS like malware, not that it IS malware.</font><p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Question: Why does UvikOS look like an IDP.Generic infection to some antiviruses? </font> <p></p>
-  <font face="Arial" size=5 color=black>Answer: UvikOS is often flagged as IDP.Generic mainly because of its file format (.ps1) and code that accesses system DLLs, such as dwmapi.dll (for window customization) or gdi32.dll (for bitmap handling), etc. Some features (like the Search menu) manipulate the system in ways that viruses could also use, even though they are intended for legitimate purposes. These actions may be considered suspicious by antiviruses like AVG or Avast, which then display a warning. </font>  <p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Question: Why did my UvikOS randomly crash and won’t start again?</font> <p></p>
-  <font face="Arial" size=5 color=black>Answer: This can happen when UvikOS tries to access certain files (e.g., C:\edit\uvik.png when changing an icon) while AVG or Avast is active. The antivirus may interpret this as an attempt to modify files through mspaint, which is proc.WaitForExit-ed.</font> <p></p>
-  <p></p>
-  <font face="Arial" size=6 color=green>You can fix these inconveniences by putting the whole "C:\apps\" folder (the folder where UvikOS is installed and nothing else) to the exceptions list in your antivirus.</font> <p></p>
-  
-  <center>
-  <font face="Arial" size=5 color=black>If you're more computer-literate, you can scan the files in the C:\apps\ directory through VirusTotal and see that they receive little to no detections from major antivirus vendors.</font>
-    <br>    <button onclick="showFoto()" style="background-color: blue; color: white; height: 50px; cursor: pointer" id="buton">Show screenshots</button>
+<br>
 
+  <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Question: Why doesn't UvikOS work well with some antivirus programs?</font>
+  <p></p>
+  <font face="Arial" size=5 color=black>Answer: Antivirus programs such as AVG and Avast continuously scan files and monitor program activity to determine whether something might be harmful. In some cases, this scanning can interfere with UvikOS, slowing it down or temporarily preventing certain operations from completing.</font>
+
+  <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Question: Why is UvikOS being flagged as malware?</font>
+  <p></p>
+  <font face="Arial" size=5 color=black>Answer: Some antivirus programs may identify certain UvikOS files as potentially unwanted or malicious. These detections can be false positives, meaning that the antivirus has identified something suspicious even though the file may be legitimate. One example of such a detection is IDP.Generic, a generic detection name used by some antivirus products.</font>
+
+  <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Question: Why does UvikOS trigger IDP.Generic detections?</font>
+  <p></p>
+  <font face="Arial" size=5 color=black>Answer: UvikOS uses PowerShell scripts (.ps1) and interacts with various Windows system libraries, such as dwmapi.dll (for window customization) and gdi32.dll (for graphics and bitmap handling). Some of its features also perform system-level operations that can resemble actions used by malicious software. Antivirus programs may consider these behaviours suspicious and consequently display a warning, even when the operations are being performed for legitimate purposes.</font>
+
+  <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Question: Why did UvikOS suddenly crash and refuses to start again?</font>
+  <p></p>
+  <font face="Arial" size=5 color=black>Answer: One possible cause is interference from antivirus software. For example, when UvikOS attempts to access or modify certain files (such as C:\edit\uvik.png when changing the Uvik icon), an antivirus program may temporarily block the operation or prevent the associated application from running correctly. This can sometimes cause UvikOS to malfunction or fail to start.</font>
+
+  <p></p>
+
+  <font face="Arial" size=5 color=green><big>To fix these inconveniences, consider adding the C:\apps\ folder (the directory containing the UvikOS installation) to your antivirus exceptions. Be aware that doing so reduces antivirus protection for files in that folder. If malicious software were placed in that folder, your antivirus might not detect it.</big></font>
+
+  <p></p>
+
+  <center>
+    <font face="Arial" size=5 color=black>If you're more computer-literate than the average user, you can also check UvikOS files using VirusTotal to see how they are detected by various antivirus vendors. Keep in mind that VirusTotal results are not a guarantee that a file is safe, and some detections may be false positives.</font>
     <br><br>
-    <img src="virustotal.png" alt="0 Detections = Good" width="700" id="dasfoto1" style="display: none;">
-    <br>
-    <img src="virustotal2.png" alt="0 Detections = Good" width="700" id="dasfoto3" style="display: none;">
-    <br>
-    <img src="chatgpt.png" alt="ChatGPT says it can be safe (and it is) " width="700" id="dasfoto2" style="display: none;">
   </center>
-  <script>
-    function showFoto() {
-      document.getElementById("dasfoto1").style.display = "block";
-      document.getElementById("dasfoto2").style.display = "block";
-      document.getElementById("dasfoto3").style.display = "block";
-      document.getElementById("buton").style.display = "none";
-    }
-  </script>
-  </body>
+
+</body>
