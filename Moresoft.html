@@ -158,12 +158,12 @@ a:hover {
 
 <div id="topbar">
 
-<button id="toggleBtn">Česky / English</button>
+<button id="toggleBtn" style="display: none">Česky / English</button>
 
 <div id="logo">
     <h1 style="font-size: 22px; margin: 8px 0 0 0;">
-        <span class="cz">Extra software</span>
-        <span class="en">Extra software</span>
+        <span class="cz">Extra programy</span>
+        <span class="en">Extra programs</span>
     </h1>
 </div>
 
@@ -302,6 +302,18 @@ a:hover {
 <script>
 
 let czVisible = true;
+
+if (window.location.hash.substring(1) == "en") {
+    czVisible = false;
+
+    document.querySelectorAll(".cz").forEach(function(e) {
+        e.style.display = czVisible ? "inline" : "none";
+    });
+
+    document.querySelectorAll(".en").forEach(function(e) {
+        e.style.display = czVisible ? "none" : "inline";
+    });
+}
 
 document.getElementById("toggleBtn").onclick = function() {
 
