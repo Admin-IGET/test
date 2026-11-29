@@ -1,38 +1,45 @@
+
 <head>
-  <title>Více informací o UvíkOS</title>
+  <title>UvíkOS a antivirové programy</title>
 </head>
 <body>
-  <font face="Arial" size=7 color=black><center>Informační stránka UvíkOS</center> </font>
+  <font face="Arial" size=7 color=black><center>UvíkOS a antivirové programy</center></font>
   <p></p>
-  <center><font face="Arial" size=5 color=black>Wow, opravdu jste klikli na tento odkaz! Tak tady máte</font><font face="Comic Sans MS" size=5 color=blue> INFORMACE</font><font face="Arial" size=5 color=black>, které jste chtěli</font><font face="Arial" size=1 color=gray> *možná</font></center>
+<br>
+
   <p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Otázka: Proč UvíkOS funguje špatně, když je aktivovaný antivirus?</font> <p></p>
-  <font face="Arial" size=5 color=black>Odpověď: Antivirům, jako je AVG nebo Avast, chvíli trvá, než proskenují soubor a vyhodnotí ho jako bezpečný. V UvíkOS se u některých souborů může objevit označení IDP.Generic, ale to znamená, že program jako virus pouze vypadá, ne že jím skutečně je. Mezitím co antivirus nějaký soubor skenuje, tak UvíkOS (nebo nějakou jeho část) pozastaví, kvůli tomu jak divně je UvíkOS naprogramovaný. </font><p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Otázka: Proč si některé antiviry myslí, že je UvíkOS virus? </font> <p></p>
-  <font face="Arial" size=5 color=black>Windows Defender opravdu neskenuje soubory okamžitě, a pokud se snažíte stáhnout soubor, který vypadá jako virus, jednoduše vám to nedovolí. Antiviry, které aktivně skenují soubory, někdy označí UvíkOS jako IDP.Generic, což znamená, že pouze využívá taktiky, které také používají viry, ale ve skutečnosti nebezpečný není.</font><p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Otázka: Proč některé antiviry považují UvíkOS za infekci IDP.Generic? </font> <p></p>
-  <font face="Arial" size=5 color=black>Odpověď: Antiviry považují UvíkOS za infekci IDP.Generic hlavně kvůli formátu souboru (.ps1) a použití systémových knihoven, jako jsou dwmapi.dll (pro úpravu oken) nebo gdi32.dll (pro práci s bitmapami). Některé části UvíkOS (například funkce Hledat) mohou působit podezřele, protože manipulují se systémem, i když jsou používány z legitimních důvodů. To může antivir vyhodnotit jako podezřelé chování a zobrazí varování.</font>  <p></p>
-  <font face="Comic Sans MS" size=6 color=black>  Otázka: Proč můj UvíkOS zničeho nic spadl a už se nerestartuje? </font> <p></p>
-  <font face="Arial" size=5 color=black>Odpověď: To se může stát, když se UvíkOS pokusí získat přístup k některým souborům (např. C:\edit\uvik.png při změně ikony), zatímco je aktivní AVG nebo Avast. Antivir to může vyhodnotit jako pokus o úpravu souborů přes mspaint, který je proc.WaitForExit-ovaný.</font> <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Otázka: Proč UvíkOS nefunguje správně s některými antivirovými programy?</font>
   <p></p>
-  <font face="Arial" size=6 color=green>Tyto nepříjemnosti lze vyřešit přidáním celé složky „C:\apps\“ (kam se instaluje UvíkOS) do seznamu výjimek antiviru.</font> <p></p>
-  
+  <font face="Arial" size=5 color=black>Odpověď: Antivirové programy, jako například AVG a Avast, průběžně kontrolují soubory a sledují činnost programů, aby zjistily, zda něco nemůže být škodlivé. V některých případech může toto skenování narušovat fungování UvíkOS, zpomalovat ho nebo dočasně bránit dokončení některých operací.</font>
+
+  <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Otázka: Proč je UvíkOS označován jako škodlivý software?</font>
+  <p></p>
+  <font face="Arial" size=5 color=black>Odpověď: Některé antivirové programy mohou určité soubory systému UvíkOS označit jako potenciálně nežádoucí nebo škodlivé. U UvíkOS se obvykle jedná o falešné poplachy, což znamená, že antivirus označil nějaký soubor jako podezřelý, přestože daný soubor může být zcela legitimní. Jedním příkladem takové detekce je IDP.Generic, obecné označení detekce používané některými antivirovými programy.</font>
+
+  <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Otázka: Proč UvíkOS vyvolává detekce IDP.Generic?</font>
+  <p></p>
+  <font face="Arial" size=5 color=black>Odpověď: UvíkOS používá skripty PowerShell (.ps1) a pracuje s různými systémovými knihovnami Windows, například dwmapi.dll (pro úpravy oken) a gdi32.dll (pro práci s grafikou a bitmapami). Některé jeho funkce také provádějí ostatní systémové operace, které se mohou podobat činnostem používaným škodlivým softwarem. Antivirové programy proto mohou tyto operace považovat za podezřelé a zobrazit varování, i když jsou prováděny z legitimních důvodů.</font>
+
+  <p></p>
+
+  <font face="Comic Sans MS" size=6 color=black>Otázka: Proč UvíkOS náhle spadl a odmítá se znovu spustit?</font>
+  <p></p>
+  <font face="Arial" size=5 color=black>Odpověď: Jednou z možných příčin je zásah antivirového programu. Například když se UvíkOS pokusí přistoupit k určitým souborům nebo je upravit (například C:\edit\uvik.png při změně ikony Uvíka), může antivirus tuto operaci dočasně zablokovat nebo zabránit správnému spuštění příslušné aplikace. To může někdy způsobit nesprávné fungování UvíkOS nebo zabránit jeho spuštění.</font>
+
+  <p></p>
+
+  <font face="Arial" size=5 color=green><big>Chcete-li tyto problémy vyřešit, zvažte přidání složky C:\apps\ (adresáře obsahujícího instalaci UvíkOS) do výjimek antivirového programu. Mějte však na paměti, že tím omezíte antivirovou ochranu souborů v této složce. Pokud by se do této složky dostal škodlivý software, antivirus by ho nemusel odhalit.</big></font>
+
+  <p></p>
+
   <center>
-  <font face="Arial" size=5 color=black>Pokud jste více počítačově zdatní, můžete soubory ve složce C:\apps\ zkontrolovat pomocí VirusTotal a zjistit, že jsou detekce od hlavních antivirů minimální nebo žádné.</font>
-    <br>    <button onclick="showFoto()" style="background-color: blue; color: white; height: 50px; cursor: pointer" id="buton">Zobrazit obrázky</button>
+    <font face="Arial" size=5 color=black>Pokud se v počítačích vyznáte lépe než průměrný uživatel, můžete také zkontrolovat soubory UvíkOS pomocí služby VirusTotal a zjistit, jak je vyhodnocují různé antivirové společnosti. Zjistíte, že většina souborů nedostane ani jednu detekci od známých antivirových společností.</font>
     <br><br>
-    <img src="virustotal.png" alt="0 Detekcí = Dobré!!" width="700" id="dasfoto1" style="display: none;">
-    <br>
-    <img src="virustotal2.png" alt="0 Detekcí = Dobré!!" width="700" id="dasfoto3" style="display: none;">
-    <br>
-    <img src="chatgpt.png" alt="ChatGPT říká, že to nemusí být vir (a vir to není)" width="700" id="dasfoto2" style="display: none;">
   </center>
-  <script>
-    function showFoto() {
-      document.getElementById("dasfoto1").style.display = "block";
-      document.getElementById("dasfoto2").style.display = "block";
-      document.getElementById("dasfoto3").style.display = "block";
-      document.getElementById("buton").style.display = "none";
-    }
-  </script>
-  </body>
+
+</body>
