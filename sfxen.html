@@ -40,7 +40,6 @@ Every time a UvikOS update is released, the UvikOS self-extracting archive file 
     <h1 id="title">How to Download UvikOS</h1>
 <center><div id="welcome">Welcome to the UvikOS download guide.</div><div id="tentonavod">This guide will walk you through downloading UvikOS using the self-extracting archive. It also includes images.</div></center>
     <p id="whitecolor"><font face="Arial" color=red style="font-size: 22;"><center><b><u><img src="warn.gif" style="border: 0; box-shadow: none;"></img> WARNING: Windows Defender may incorrectly identify the UvikOS self-extracting archive as malware in certain situations. If you encounter this error, try downloading UvikOS again later.</b></u><br><button onclick="showPopup()"><b>Show more information</b></button></font></a>
-    <div id="NONMSEDGE"><p id="whitecolor" style="font-size: 20;"><img src="warn.gif" style="border: 0; box-shadow: none;"></img>If you are using Microsoft Edge, click <button onclick="msedgeIsBad()">here</button>.</div>
     </center><p id="whitecolor">First, download the UvikOS self-extracting archive: <a href="https://github.com/Admin-IGET/test/releases/download/UvikOS_CZ-ENG/UvikOS_self-extracting_archive.exe" target="_blank">Download</a>.
     <div id="MSEDGEONLY" style="display: none"><p id="whitecolor" id=""><center><img src="warn.gif" style="border: 0; box-shadow: none;"></img></center><iu>Because UvikOS is <!--very unfortunatelly im putting my bloodtearsandsweaat in this progmarmsnadnobodycares--> not <!--very popular--> commonly downloaded, Microsoft Edge may show a <i>”this file isn't commonly downloaded“</i> warning. To bypass this warning, click the&nbsp;<i>...</i> button, then click&nbsp;<i>Keep</i>, then click the&nbsp;<i>▼</i> button next to the <i>Delete</i> button, and finally click <i>Keep anyway</i>.</iu></p>
     <center><div class="obrazek-container"><img src="msedge1en.png" alt="Image of bypassing the ”this file isn't commonly downloaded“ warning." onclick="TotoJeJenObrazekTyMnoukadlo()"><t id="ObrazekTitul">Picture: </t></img></div></center><br>
@@ -66,10 +65,14 @@ Every time a UvikOS update is released, the UvikOS self-extracting archive file 
  function TotoJeJenObrazekTyMnoukadlo() {
   alert("This is just an image! It is not interactive. Follow the text in these instructions. Switching between tabs will help.");
  }
- function msedgeIsBad() {
-    document.getElementById("NONMSEDGE").style.display = "none";
-    document.getElementById("MSEDGEONLY").style.display = "block";
- }
+window.onload = function() {
+    var isEdge = /Edg\/[\d.]+/.test(navigator.userAgent) &&
+                 !/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
+
+    if (isEdge) {
+        document.getElementById("MSEDGEONLY").style.display = "block";
+    }
+};
 function showPopup() {
 document.getElementById("popup").style.display = "block";		
 		  document.getElementById("backdrop").style.display = "block";
